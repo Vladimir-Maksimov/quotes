@@ -1,0 +1,37 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Топ цитат - {{ block.super }}{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Топ-10 самых популярных цитат</h2>
+
+{% if quotes %}
+    {% for quote in quotes %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <blockquote class="blockquote mb-2">
+                <p>"{{ quote.text }}"</p>
+                <footer class="blockquote-footer">
+                    {{ quote.source.title }} 
+                    {% if quote.source.year %}({{ quote.source.year }}){% endif %}
+                </footer>
+            </blockquote>
+            <div class="d-flex justify-content-between">
+                <div>
+                    <span class="badge bg-success">👍 {{ quote.likes }}</span>
+                    <span class="badge bg-danger ms-2">👎 {{ quote.dislikes }}</span>
+                    <span class="badge bg-info ms-2">👀 {{ quote.views }}</span>
+                    <span class="badge bg-primary ms-2">Рейтинг: {{ quote.rating }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p class="text-center">Цитат пока нет.</p>
+{% endif %}
+
+<div class="text-center mt-4">
+    <a href="{% url 'index' %}" class="btn btn-primary">На главную</a>
+</div>
+{% endblock %}

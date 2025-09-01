@@ -1,0 +1,67 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header text-center">
+                <h2>Случайная цитата</h2>
+            </div>
+            <div class="card-body">
+                {% if quote %}
+                    <blockquote class="blockquote mb-4">
+                        <p class="fs-4">"{{ quote.text }}"</p>
+                        <footer class="blockquote-footer">
+                            {{ quote.source.title }} 
+                            {% if quote.source.year %}({{ quote.source.year }}){% endif %}
+                        </footer>
+                    </blockquote>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <button class="btn btn-outline-primary me-2" onclick="rateQuote('like')">
+                                👍 <span id="likes">{{ quote.likes }}</span>
+                            </button>
+                            <button class="btn btn-outline-secondary" onclick="rateQuote('dislike')">
+                                👎 <span id="dislikes">{{ quote.dislikes }}</span>
+                            </button>
+                        </div>
+                        <div class="text-muted">
+                            Просмотров: {{ quote.views }}
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="text-center">Цитат пока нет. <a href="{% url 'add_quote' %}">Добавить первую?</a></p>
+                {% endif %}
+            </div>
+            <div class="card-footer text-center">
+                <a href="{% url 'index' %}" class="btn btn-primary">Обновить цитату</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function rateQuote(action) {
+    const quoteId = {{ quote.id|default:0 }};
+    if (!quoteId) return;
+    
+    const url = action === 'like' ? 
+        "{% url 'like_quote' 0 %}".replace('0', quoteId) : 
+        "{% url 'dislike_quote' 0 %}".replace('0', quoteId);
+    
+    fetch(url, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}',
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('likes').textContent = data.likes;
+        document.getElementById('dislikes').textContent = data.dislikes;
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Добавить источник - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title mb-0">Добавить новый источник</h2>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Название источника *</label>
+                        <input type="text" name="title" class="form-control" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Тип источника *</label>
+                        <select name="source_type" class="form-control" required>
+                            <option value="">Выберите тип...</option>
+                            <option value="movie">Фильм</option>
+                            <option value="book">Книга</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Год (необязательно)</label>
+                        <input type="number" name="year" class="form-control" min="1000" max="2100">
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'add_quote' %}" class="btn btn-secondary me-md-2">
+                            Назад к цитатам
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            Добавить источник
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
